@@ -1,0 +1,132 @@
+# ─── Gradle ────────────────────────────────────────────────────────────────────
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+gradle-app.setting
+.gradletasknamecache
+
+# ─── Java / Compiled output ────────────────────────────────────────────────────
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# ─── Spring Boot ───────────────────────────────────────────────────────────────
+# Packaged application jars (keep wrapper jar)
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local override properties (never commit secrets)
+application-local.yaml
+application-local.properties
+application-prod.yaml
+application-prod.properties
+*.env
+.env
+.env.*
+
+# ─── Logs ──────────────────────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+log/
+
+# ─── IDE – IntelliJ IDEA ───────────────────────────────────────────────────────
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# ─── IDE – Eclipse / STS ───────────────────────────────────────────────────────
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+# ─── IDE – NetBeans ────────────────────────────────────────────────────────────
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ─── IDE – VS Code ─────────────────────────────────────────────────────────────
+.vscode/
+*.code-workspace
+
+# ─── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ─── Windows ───────────────────────────────────────────────────────────────────
+Thumbs.db
+Thumbs.db:encdata
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ─── Linux ─────────────────────────────────────────────────────────────────────
+*~
+.nfs*
+
+# ─── Database ──────────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.h2.db
+*.mv.db
+*.trace.db
+
+# ─── Secrets / Credentials ─────────────────────────────────────────────────────
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+secrets.yaml
+secrets.properties
+
+# ─── Node / Frontend (if added later) ──────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+.cache/
+
+# ─── Docker (if added later) ───────────────────────────────────────────────────
+.docker/
+docker-compose.override.yml
+
+# ─── Test / Coverage reports ───────────────────────────────────────────────────
+/test-output/
+/target/
+coverage/
+*.exec
+
+# ─── Misc ──────────────────────────────────────────────────────────────────────
+HELP.md
+tmp/
+temp/
