@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversations – ChatApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body { background: #f0f2f5; }
+        .conv-item {
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: background .12s, transform .12s;
+        }
+        .conv-item:hover {
+            background: #ede9fe !important;
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{Fragments/navbar :: navbar}"></div>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">
+            <i class="bi bi-chat-square-text-fill text-primary me-2"></i>Conversations
+        </h2>
+        <a th:href="@{/users}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>New Chat
+        </a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(conversations)}" class="text-center text-muted py-5">
+        <i class="bi bi-chat-slash fs-1"></i>
+        <p class="mt-2">No conversations yet. <a th:href="@{/users}">Start one</a>.</p>
+    </div>
+
+    <div class="list-group shadow-sm" th:unless="${#lists.isEmpty(conversations)}">
+        <a th:each="conv : ${conversations}"
+           th:href="@{/chat/{id}(id=${conv.id})}"
+           class="list-group-item list-group-item-action conv-item d-flex align-items-center gap-3">
+
+            <!-- Overlapping avatars -->
+            <div style="position:relative; width:52px; height:36px; flex-shrink:0;">
+                <img th:src="${conv.userOne.avatar}"
+                     th:alt="${conv.userOne.displayName}"
+                     class="rounded-circle border border-2 border-white shadow-sm"
+                     style="position:absolute; left:0; width:36px; height:36px; object-fit:cover;"
+                     onerror="this.src='https://ui-avatars.com/api/?name=U&background=6c757d&color=fff'">
+                <img th:src="${conv.userTwo.avatar}"
+                     th:alt="${conv.userTwo.displayName}"
+                     class="rounded-circle border border-2 border-white shadow-sm"
+                     style="position:absolute; left:18px; width:36px; height:36px; object-fit:cover;"
+                     onerror="this.src='https://ui-avatars.com/api/?name=U&background=6c757d&color=fff'">
+            </div>
+
+            <div>
+                <p class="mb-0 fw-semibold"
+                   th:text="${conv.userOne.displayName} + ' &amp; ' + ${conv.userTwo.displayName}">
+                </p>
+                <small class="text-muted">Click to open</small>
+            </div>
+
+            <i class="bi bi-chevron-right ms-auto text-muted"></i>
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

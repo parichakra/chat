@@ -1,0 +1,36 @@
+<div th:fragment="sidebar"
+     class="bg-light border-end vh-100 p-3">
+
+
+    <h5>
+        Users
+    </h5>
+
+
+    <div class="list-group">
+
+
+        <a th:each="user:${users}"
+
+           th:href="@{/conversations/create(userId=${user.id})}"
+
+           class="list-group-item list-group-item-action">
+
+
+            <img th:src="${user.avatar}"
+                 width="35"
+                 height="35"
+                 class="rounded-circle">
+
+
+            <span th:text="${user.displayName}">
+            </span>
+
+
+        </a>
+
+
+    </div>
+
+
+</div>

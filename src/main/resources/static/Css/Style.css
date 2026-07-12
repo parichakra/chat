@@ -1,0 +1,38 @@
+/* ─────────────────────────────────────────
+   Chat Application – global styles
+   Bootstrap 5 handles most of the heavy lifting;
+   this file adds chat-specific overrides.
+───────────────────────────────────────── */
+
+/* Smooth scrollbar on webkit browsers */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Navbar brand */
+.navbar-brand { font-weight: 700; letter-spacing: -.3px; }
+
+/* Chat window (legacy fallback) */
+.chat-window {
+    height: 500px;
+    overflow-y: auto;
+}
+
+.message {
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.message strong { color: #4f46e5; }
+
+/* Utility: truncate text */
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
